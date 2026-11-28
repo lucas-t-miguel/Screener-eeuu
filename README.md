@@ -53,7 +53,7 @@ Hay dos formas: con los datos ya calculados (la recomendada para revisar el proy
 
 ### Con los datos ya calculados
 
-**Datos:** [proyecto_completo_PCD.zip](ENLACE_GOOGLE_DRIVE) (unos 2,3 GB, en Google Drive). Lleva este mismo código y la carpeta `data/` con lo que necesitan los notebooks 07, 08 y 09 y la app: las tablas en caché y los cuatro modelos ya entrenados.
+**Datos:** [proyecto_completo_PCD.zip](ENLACE_GOOGLE_DRIVE) (unos 2 GB; 2,3 GB descomprimido; en Google Drive). Lleva este mismo código y la carpeta `data/` con lo que necesitan los notebooks 07, 08 y 09 y la app: las tablas en caché y los cuatro modelos ya entrenados.
 
 1. **Python 3.12 o superior** e instalar las dependencias: `python3 -m pip install -r requirements.txt`. `tensorflow-text` va ligado a la versión de TensorFlow (2.21): si se actualiza una, hay que actualizar la otra.
 2. **Descomprimir el zip.**

@@ -67,7 +67,7 @@ Hay dos formas: con los datos ya calculados (la recomendada para revisar el proy
 
 1. Instalar las dependencias como arriba. `torch` solo se usa una vez, para convertir los pesos de FinBERT, que vienen en el formato de PyTorch; los modelos se entrenan con Keras sobre TensorFlow.
 2. **Copiar `.env.example` como `.env` y rellenarlo:** un User-Agent con un contacto real para la SEC (`SEC_EDGAR_USER_AGENT`) y una clave gratuita de [NewsAPI](https://newsapi.org) (`NEWSAPI_KEY`). La clave de NewsAPI solo hace falta para volver a pedir titulares recientes (`ACTUALIZAR_NEWSAPI = True` en el notebook 06).
-3. **Descargar a mano estos cuatro ficheros** y guardarlos donde se indica. Cada notebook comprueba que están y que su huella SHA-256 es la esperada.
+3. **Descargar a mano los cuatro ficheros de la tabla de abajo** y guardarlos donde se indica. Cada notebook comprueba que están y que su huella SHA-256 es la esperada.
 4. **FinBERT se descarga solo** en el notebook 07, de [Hugging Face](https://huggingface.co/yiyanghkust/finbert-pretrain), fijado en el commit `88ab954` y con su huella SHA-256 comprobada.
 5. **Ejecutar los notebooks en orden, del 01 al 09**, cada uno de arriba abajo, en JupyterLab (`jupyter lab`) o en VS Code.
 

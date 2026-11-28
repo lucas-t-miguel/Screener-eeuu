@@ -29,7 +29,7 @@ Cada notebook se lee de arriba abajo: empieza con su objetivo, sus entradas y su
 
 ## La app (`app.py`)
 
-Una app de Streamlit para enseñar el proyecto: se abre con `streamlit run app.py`, una vez ejecutados los notebooks. Tiene un menú lateral con cuatro páginas:
+Una app de Streamlit para enseñar el proyecto: se abre con `streamlit run app.py`, con los datos del zip de Google Drive o una vez ejecutados los notebooks. Tiene un menú lateral con cuatro páginas:
 
 - **Proyecto:** la pregunta, los datos y el método en 4 pasos.
 - **Modelos de sentimiento:** el F1 macro con su intervalo de los cuatro modelos en el test de PhraseBank y con los 300 titulares a mano, y las diferencias entre modelos.
@@ -45,27 +45,40 @@ Una app de Streamlit para enseñar el proyecto: se abre con `streamlit run app.p
 - **`capas_keras.py`:** las piezas de Keras de los modelos M2, M3 y M4, compartidas por el 07 y el 08. Fija TensorFlow como motor de Keras al importarse.
 - **`etiquetas/`:** los 300 titulares etiquetados a mano y la regla con la que se etiquetaron.
 - **`resultados/`:** las predicciones del primer M3, guardadas antes de corregir su preentrenamiento (notebook 07, sección 7.4).
-- **`data/`** (no está en el repositorio): todo lo descargado o calculado, en caché. `data/cache/` guarda los datos en parquet y `data/modelos/`, los modelos entrenados.
+- **`data/`** (va aparte, en el zip de Google Drive): todo lo descargado o calculado, en caché. `data/cache/` guarda los datos en parquet y `data/modelos/`, los modelos entrenados.
 
 ## Cómo ejecutarlo
 
-1. **Python 3.12 o superior** e instalar las dependencias: `python3 -m pip install -r requirements.txt`.
-   - `torch` solo se usa una vez, para convertir los pesos de FinBERT, que vienen en el formato de PyTorch. Los modelos se entrenan con Keras sobre TensorFlow.
-   - `tensorflow-text` va ligado a la versión de TensorFlow (2.21): si se actualiza una, hay que actualizar la otra.
+Hay dos formas: con los datos ya calculados (la recomendada para revisar el proyecto) o desde cero.
+
+### Con los datos ya calculados
+
+**Datos:** [proyecto_completo_PCD.zip](ENLACE_GOOGLE_DRIVE) (unos 2,3 GB, en Google Drive). Lleva este mismo código y la carpeta `data/` con lo que necesitan los notebooks 07, 08 y 09 y la app: las tablas en caché y los cuatro modelos ya entrenados.
+
+1. **Python 3.12 o superior** e instalar las dependencias: `python3 -m pip install -r requirements.txt`. `tensorflow-text` va ligado a la versión de TensorFlow (2.21): si se actualiza una, hay que actualizar la otra.
+2. **Descomprimir el zip.**
+3. **Descargar a mano Financial PhraseBank y el diccionario Loughran-McDonald** (las dos filas del notebook 07 en la tabla de abajo) y guardarlos en `data/phrasebank/` y `data/loughran_mcdonald/`, que ya existen vacías.
+4. **Ejecutar el 07, el 08 y el 09**, en ese orden. No necesitan red ni claves: leen los modelos y las tablas de disco, no entrenan ni descargan nada y dan las mismas cifras que las salidas guardadas.
+5. **Abrir la app:** `streamlit run app.py`.
+
+**Los notebooks 01 a 06 no se pueden volver a ejecutar con este zip:** necesitan las descargas originales (FNSPID, los informes de la SEC) y volver a pedir datos a la SEC y a yfinance, con el User-Agent del `.env`. Sus salidas están guardadas en los propios notebooks, que se pueden leer sin ejecutarlos.
+
+### Desde cero
+
+1. Instalar las dependencias como arriba. `torch` solo se usa una vez, para convertir los pesos de FinBERT, que vienen en el formato de PyTorch; los modelos se entrenan con Keras sobre TensorFlow.
 2. **Copiar `.env.example` como `.env` y rellenarlo:** un User-Agent con un contacto real para la SEC (`SEC_EDGAR_USER_AGENT`) y una clave gratuita de [NewsAPI](https://newsapi.org) (`NEWSAPI_KEY`). La clave de NewsAPI solo hace falta para volver a pedir titulares recientes (`ACTUALIZAR_NEWSAPI = True` en el notebook 06).
 3. **Descargar a mano estos cuatro ficheros** y guardarlos donde se indica. Cada notebook comprueba que están y que su huella SHA-256 es la esperada.
-
-| Fichero | Página de descarga | Enlace directo | Dónde guardarlo | Lo usa |
-|---|---|---|---|---|
-| `Siccodes12.zip` (descomprimido: `Siccodes12.txt`) | [Kenneth French, 12 Industry Portfolios](https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/Data_Library/det_12_ind_port.html) → *Download industry definitions* | [Siccodes12.zip](https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/Siccodes12.zip) | `data/cache/Siccodes12.txt` | 03 |
-| `All_external.csv` de FNSPID (5,7 GB) | [Hugging Face, Zihan1004/FNSPID](https://huggingface.co/datasets/Zihan1004/FNSPID) → `Stock_news` | [All_external.csv](https://huggingface.co/datasets/Zihan1004/FNSPID/resolve/main/Stock_news/All_external.csv) | `data/raw/fnspid/All_external.csv` | 06 |
-| `FinancialPhraseBank-v1.0.zip` | [Hugging Face, takala/financial_phrasebank](https://huggingface.co/datasets/takala/financial_phrasebank) → `data` | [FinancialPhraseBank-v1.0.zip](https://huggingface.co/datasets/takala/financial_phrasebank/resolve/main/data/FinancialPhraseBank-v1.0.zip) | `data/phrasebank/FinancialPhraseBank-v1.0.zip` | 07 |
-| `Loughran-McDonald_MasterDictionary_1993-2025.csv` | [SRAF, Loughran-McDonald Master Dictionary](https://sraf.nd.edu/loughranmcdonald-master-dictionary/) → enlace *CSV* | [Google Drive](https://drive.google.com/file/d/1iq2RUf8qGFEAk1g8wQntP3habOnR3fXF/view) | `data/loughran_mcdonald/Loughran-McDonald_MasterDictionary_1993-2025.csv` | 07 |
-
 4. **FinBERT se descarga solo** en el notebook 07, de [Hugging Face](https://huggingface.co/yiyanghkust/finbert-pretrain), fijado en el commit `88ab954` y con su huella SHA-256 comprobada.
 5. **Ejecutar los notebooks en orden, del 01 al 09**, cada uno de arriba abajo, en JupyterLab (`jupyter lab`) o en VS Code.
 
-**Los gráficos son interactivos (plotly) y no se ven en el visor de GitHub:** hay que abrir los notebooks en Jupyter. Allí se ven sin conexión a internet.
+| Fichero | Página de descarga | Enlace directo | Dónde guardarlo | SHA-256 | Lo usa |
+|---|---|---|---|---|---|
+| `Siccodes12.zip` (descomprimido: `Siccodes12.txt`) | [Kenneth French, 12 Industry Portfolios](https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/Data_Library/det_12_ind_port.html) → *Download industry definitions* | [Siccodes12.zip](https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/Siccodes12.zip) | `data/cache/Siccodes12.txt` | `55b51d1dc6939a570cd866824e9d49a9b16c0ad6247286b676aca25af8c78409` | 03 |
+| `All_external.csv` de FNSPID (5,7 GB) | [Hugging Face, Zihan1004/FNSPID](https://huggingface.co/datasets/Zihan1004/FNSPID) → `Stock_news` | [All_external.csv](https://huggingface.co/datasets/Zihan1004/FNSPID/resolve/main/Stock_news/All_external.csv) | `data/raw/fnspid/All_external.csv` | `5d4c018036bd82ca821da71b7a9c0c7db3289642e0fc6f897ea69f4a0c5135c3` | 06 |
+| `FinancialPhraseBank-v1.0.zip` | [Hugging Face, takala/financial_phrasebank](https://huggingface.co/datasets/takala/financial_phrasebank) → `data` | [FinancialPhraseBank-v1.0.zip](https://huggingface.co/datasets/takala/financial_phrasebank/resolve/main/data/FinancialPhraseBank-v1.0.zip) | `data/phrasebank/FinancialPhraseBank-v1.0.zip` | `0e1a06c4900fdae46091d031068601e3773ba067c7cecb5b0da1dcba5ce989a6` | 07 |
+| `Loughran-McDonald_MasterDictionary_1993-2025.csv` | [SRAF, Loughran-McDonald Master Dictionary](https://sraf.nd.edu/loughranmcdonald-master-dictionary/) → enlace *CSV* | [Google Drive](https://drive.google.com/file/d/1iq2RUf8qGFEAk1g8wQntP3habOnR3fXF/view) | `data/loughran_mcdonald/Loughran-McDonald_MasterDictionary_1993-2025.csv` | `e2d1328682bab7d2187684fb9f5420bb730401c9eefc00daf835edd203f4859d` | 07 |
+
+**Los gráficos son interactivos (plotly):** hay que abrir los notebooks en JupyterLab o VS Code. Allí se ven sin conexión a internet.
 
 **Cuánto tarda.** La primera vez, lo caro es descargar el texto de los informes de la SEC (06, 2 h 24 min, respetando el límite de 10 peticiones por segundo), preentrenar M3 (07, unos 77 min), ajustar M4 (07, unos 24 min) y puntuar con M4 los titulares de FNSPID (08, unos 20 min), todo en el procesador, sin GPU. Cada resultado se guarda en `data/` y, al volver a ejecutar, se lee de disco: con la caché completa, cada notebook tarda de segundos a pocos minutos y no se vuelve a entrenar ni a descargar nada.
 
@@ -77,9 +90,10 @@ Una app de Streamlit para enseñar el proyecto: se abre con `streamlit run app.p
 - **Financial PhraseBank:** Malo et al. (2014), [arXiv 1307.5336](https://arxiv.org/abs/1307.5336). Licencia CC BY-NC-SA 3.0.
 - **Diccionario Loughran-McDonald:** Loughran y McDonald (2011), *Journal of Finance*. Gratuito para investigación académica.
 - **Sectores de Fama-French** (12 sectores): [Data Library de Kenneth French](https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html).
-- **FinBERT** (versión solo preentrenada): Yang, Uy y Huang (2020), [arXiv 2006.08097](https://arxiv.org/abs/2006.08097), y Huang, Wang y Yang (2022), *Contemporary Accounting Research*. Licencia Apache-2.0 ([repositorio yya518/FinBERT](https://github.com/yya518/FinBERT)).
+- **FinBERT** (versión solo preentrenada): Yang, Uy y Huang (2020), [arXiv 2006.08097](https://arxiv.org/abs/2006.08097), y Huang, Wang y Yang (2022), *Contemporary Accounting Research*. Licencia Apache-2.0 ([repositorio yya518/FinBERT](https://github.com/yya518/FinBERT)). El zip de datos incluye sus pesos convertidos (`data/modelos/finbert_pretrain/`) y el modelo ajustado (`m4_finbert.weights.h5`); el texto de la licencia y los cambios respecto al original están en esa carpeta (`LICENSE` y `NOTICE.md`).
 - **SEC EDGAR:** datos públicos de la SEC, con su [política de acceso](https://www.sec.gov/search-filings/edgar-search-assistance/accessing-edgar-data) (User-Agent identificado y como mucho 10 peticiones por segundo).
 - **yfinance:** [biblioteca de código abierto](https://github.com/ranaroussi/yfinance) (Apache-2.0) que lee los precios de Yahoo Finance; los datos están sujetos a los términos de uso de Yahoo.
+- **Tablas derivadas en `data/`:** las que contienen titulares de FNSPID, frases de PhraseBank o texto de la SEC mantienen la licencia de su fuente. Los titulares de NewsAPI pertenecen a sus medios y solo se usan para evaluar los modelos.
 
 ## Limitaciones
 

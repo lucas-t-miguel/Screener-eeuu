@@ -1,8 +1,7 @@
-"""Página «Proyecto»: la pregunta, los datos, el método y el aviso, en una pantalla."""
+"""Página «Proyecto»: la pregunta, los datos y el método, en una pantalla."""
 
 import streamlit as st
 
-from paginas.estilo import nota_aviso
 
 st.title("¿Mueven las noticias la bolsa?")
 st.markdown(":gray[¿Se relaciona el sentimiento de las noticias de una empresa con lo que hace después su acción? "
@@ -33,4 +32,3 @@ for columna, (titulo, texto) in zip(st.columns(4), pasos):
 
 st.markdown(":gray[Los resultados están en las páginas **Modelos de sentimiento** y **Noticias y bolsa**; "
             "el **Explorador** enseña los datos de cada empresa.]")
-nota_aviso()

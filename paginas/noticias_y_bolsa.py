@@ -3,7 +3,7 @@
 import plotly.graph_objects as go
 import streamlit as st
 
-from paginas.estilo import MODELOS, NEGATIVO, NEUTRAL, POSITIVO, con_intervalo, entero, leer_resultados, numero, nota_aviso
+from paginas.estilo import MODELOS, NEGATIVO, NEUTRAL, POSITIVO, con_intervalo, entero, leer_resultados, numero
 
 st.title("¿Se mueve la acción después de una noticia?")
 st.markdown(":gray[Rentabilidad de la acción menos la del mercado (SPY), después de los días con noticias positivas "
@@ -63,4 +63,3 @@ st.markdown("""**Lectura**
 - **El mismo día la diferencia es mucho mayor**, pero sobre todo porque el titular cuenta lo que ya ha pasado.
 - **Las noticias sirven como aviso, no como confirmación:** una compra técnica después de noticias negativas sale peor; las positivas no la mejoran.
 - Sin la hora de publicación, esto no demuestra que se pueda anticipar la bolsa con las noticias.""")
-nota_aviso()

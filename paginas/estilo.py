@@ -1,4 +1,4 @@
-"""Lo que comparten las páginas de la app: la paleta, la nota del aviso y la lectura de los resultados."""
+"""Lo que comparten las páginas de la app: la paleta y la lectura de los resultados."""
 
 import pandas as pd
 import streamlit as st
@@ -36,10 +36,3 @@ def entero(valor: int) -> str:
 def con_intervalo(valor: float, inferior: float, superior: float, decimales: int = 3) -> str:
     """'0,813 (0,782 – 0,841)'."""
     return f"{numero(valor, decimales)} ({numero(inferior, decimales)} – {numero(superior, decimales)})"
-
-
-def nota_aviso() -> None:
-    """La nota de cada página: discreta, pero visible."""
-    st.divider()
-    st.caption(":material/info: Proyecto académico de ciencia de datos. "
-               "**Nada de lo que muestra esta app es una recomendación de inversión.**")

@@ -12,7 +12,7 @@ import streamlit as st
 from plotly.subplots import make_subplots
 
 from funciones import CARPETA_CACHE
-from paginas.estilo import ACENTO, NEGATIVO, NEUTRAL, POSITIVO, SECUNDARIO, entero, nota_aviso, numero
+from paginas.estilo import ACENTO, NEGATIVO, NEUTRAL, POSITIVO, SECUNDARIO, entero, numero
 
 INICIO, FIN = pd.Timestamp("2016-10-10"), pd.Timestamp("2020-06-11")   # el periodo con precios y noticias de FNSPID
 MODELO = "M4 FinBERT"                                                    # el mejor modelo de sentimiento
@@ -137,4 +137,3 @@ st.dataframe(tabla, hide_index=True, width="stretch",
                             "confianza": st.column_config.TextColumn(help="probabilidad de la clase elegida")})
 st.caption("Señales: primer día de cada racha (notebook 05). Noticias: titulares de FNSPID con el sentimiento de M4 "
            "(FinBERT ajustado en el notebook 07); los de fin de semana van al viernes.")
-nota_aviso()

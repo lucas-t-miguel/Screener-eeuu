@@ -100,5 +100,3 @@ Hay dos formas: con los datos ya calculados (la recomendada para revisar el proy
 - **Sesgo de selección:** las 1.000 empresas se eligieron por su tamaño y liquidez de 2026 y se estudian desde 2016; infla los niveles de rentabilidad, pero mucho menos las comparaciones entre grupos y entre modelos.
 - **Sin hora de publicación:** FNSPID solo trae el día de cada noticia, así que una noticia publicada después del cierre se refleja en la sesión siguiente; el estudio no demuestra que se pueda anticipar la bolsa con las noticias.
 - **Cobertura:** noticias de 633 empresas, de octubre de 2016 a junio de 2020, y solo titulares, sin el texto del artículo.
-
-> **Aviso:** nada de lo que muestra este proyecto es una recomendación de inversión.

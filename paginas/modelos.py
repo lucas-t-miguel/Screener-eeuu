@@ -6,7 +6,7 @@ import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
 
-from paginas.estilo import ACENTO, MODELOS, NEUTRAL, con_intervalo, leer_resultados, nota_aviso, numero
+from paginas.estilo import ACENTO, MODELOS, NEUTRAL, con_intervalo, leer_resultados, numero
 
 st.title("¿Qué modelo mide mejor el sentimiento?")
 st.markdown(":gray[Cuatro formas de conseguir un modelo de sentimiento, medidas igual: F1 macro (la media del F1 "
@@ -61,4 +61,3 @@ st.markdown("""**Lectura**
 - **Aprender de ejemplos supera al diccionario** en PhraseBank, pero no fuera de él: con los titulares, M2 y M3 casi se reducen a la mitad.
 - **Preentrenar un modelo propio y pequeño (M3) no aporta**; partir de un BERT financiero preentrenado por otros (M4) es lo mejor en los dos exámenes.
 - **M4 es el instrumento** con el que se miden las noticias en las páginas siguientes.""")
-nota_aviso()

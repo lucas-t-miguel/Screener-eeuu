@@ -43,7 +43,7 @@ Una app de Streamlit para enseñar el proyecto: se abre con `streamlit run app.p
 - **`app.py`, `paginas/` y `.streamlit/config.toml`:** la app de la sección anterior: la navegación y la plantilla de los gráficos, una página por fichero (con `paginas/estilo.py`, la paleta compartida) y el tema.
 - **`funciones.py`:** las funciones que usan varios notebooks: descargas de la SEC, indicadores, señales, el filtro de titulares de cada empresa, la evaluación de los modelos (F1 macro con intervalo por *bootstrap*) y las comparaciones estadísticas.
 - **`capas_keras.py`:** las piezas de Keras de los modelos M2, M3 y M4, compartidas por el 07 y el 08. Fija TensorFlow como motor de Keras al importarse.
-- **`etiquetas/`:** los 300 titulares etiquetados a mano y la regla con la que se etiquetaron.
+- **`etiquetas/`:** los 300 titulares etiquetados a mano.
 - **`resultados/`:** las predicciones del primer M3, guardadas antes de corregir su preentrenamiento (notebook 07, sección 7.4).
 - **`data/`** (va aparte, en el zip de Google Drive): todo lo descargado o calculado, en caché. `data/cache/` guarda los datos en parquet y `data/modelos/`, los modelos entrenados.
 

@@ -29,6 +29,7 @@ streamlit==1.66.0
 # Notebooks
 jupyterlab==4.6.3
 ipykernel==7.3.0
+ipywidgets==8.1.9
 
 # M4 (notebook 07): FinBERT preentrenado, cargado con KerasHub sobre TensorFlow
 keras-hub==0.33.0
